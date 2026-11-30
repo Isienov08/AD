@@ -1,16 +1,19 @@
 package modelo;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class Pagos {
-    // Constante con los 6 campos alineados a la izquierda (%-Ns)
-    public static final String FORMATO = "%-5s%-15s%-14s%-12s%-10s%-15s";
+    public static final String FORMATO = "%-5s%-15s%-14s%-12s%-10s%-15s%-12s%-12s%-15s";
     private int id;
-    private int idCliente;
+    private Integer idCliente;
     private LocalDate fecha;
     private double importe;
-    private double litros;
+    private Double litros;
     private String combustible;
+    private Integer idVenta;
+    private LocalTime hora;
+    private String medioPago;
 
     public Pagos(int id, int idCliente, LocalDate fecha, double importe, double litros, String combustible) {
         this.id = id;
@@ -19,6 +22,22 @@ public class Pagos {
         setImporte(importe);
         setLitros(litros);
         setCombustible(combustible);
+        this.idVenta = null;
+        this.hora = null;
+        this.medioPago = null;
+    }
+
+    public Pagos(int id, Integer idCliente, LocalDate fecha, LocalTime hora, double importe,
+                 int idVenta, String medioPago) {
+        setId(id);
+        setIdCliente(idCliente);
+        setFecha(fecha);
+        setHora(hora);
+        setImporte(importe);
+        setIdVenta(idVenta);
+        setMedioPago(medioPago);
+        this.litros = null;
+        this.combustible = null;
     }
 
     // Getters y Setters con validaciones centralizadas
@@ -30,12 +49,12 @@ public class Pagos {
         this.id = id;
     }
 
-    public int getIdCliente() {
+    public Integer getIdCliente() {
         return idCliente;
     }
 
-    public void setIdCliente(int idCliente) {
-        if (idCliente <= 0) { //Debe corresponder a un cliente
+    public void setIdCliente(Integer idCliente) {
+        if (idCliente != null && idCliente <= 0) {
             throw new IllegalArgumentException("El ID del cliente debe ser un entero positivo.");
         }
         this.idCliente = idCliente;
@@ -67,16 +86,15 @@ public class Pagos {
         this.importe = importe;
     }
 
-    public double getLitros() {
+    public Double getLitros() {
         return litros;
     }
 
-    public void setLitros(double litros) {
-        // Validar positivo y máximo 2 decimales
-        if (litros <= 0) {
+    public void setLitros(Double litros) {
+        if (litros != null && litros <= 0) {
             throw new IllegalArgumentException("Los litros deben ser mayores que cero.");
         }
-        if (Math.round(litros * 100.0) != litros * 100.0) {
+        if (litros != null && Math.round(litros * 100.0) != litros * 100.0) {
             throw new IllegalArgumentException("Los litros deben tener como máximo dos decimales.");
         }
         this.litros = litros;
@@ -87,14 +105,45 @@ public class Pagos {
     }
 
     public void setCombustible(String combustible) {
-        if (combustible == null || combustible.trim().isEmpty()) {
+        if (combustible != null && combustible.trim().isEmpty()) {
             throw new IllegalArgumentException("El combustible no puede estar vacío.");
         }
-        this.combustible = combustible.trim();
+        this.combustible = combustible == null ? null : combustible.trim();
+    }
+
+    public Integer getIdVenta() {
+        return idVenta;
+    }
+
+    public void setIdVenta(Integer idVenta) {
+        if (idVenta != null && idVenta <= 0) {
+            throw new IllegalArgumentException("El ID de la venta debe ser positivo.");
+        }
+        this.idVenta = idVenta;
+    }
+
+    public LocalTime getHora() {
+        return hora;
+    }
+
+    public void setHora(LocalTime hora) {
+        this.hora = hora;
+    }
+
+    public String getMedioPago() {
+        return medioPago;
+    }
+
+    public void setMedioPago(String medioPago) {
+        if (medioPago == null || medioPago.trim().isEmpty()) {
+            throw new IllegalArgumentException("El medio de pago no puede estar vacío.");
+        }
+        this.medioPago = medioPago.trim();
     }
 
     @Override
     public String toString() {
-        return String.format(FORMATO, id, idCliente, fecha, importe, litros, combustible);
+        return String.format(FORMATO, id, idCliente, fecha, importe, litros,
+                combustible, idVenta, hora, medioPago);
     }
 }

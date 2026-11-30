@@ -124,7 +124,7 @@ public class ControladorMenu {
             return;
         }
 
-        System.out.printf(Pagos.FORMATO + "%n", "ID", "CLIENTE", "FECHA", "IMPORTE", "LITROS", "COMBUSTIBLE");
+        System.out.printf(Pagos.FORMATO + "%n", "ID", "CLIENTE", "FECHA", "IMPORTE", "LITROS", "COMBUSTIBLE", "VENTA", "HORA", "MEDIO");
 
         for (Object obj : listaLeer) {
             if (obj instanceof Pagos p) {
