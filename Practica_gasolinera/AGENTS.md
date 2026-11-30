@@ -1,4 +1,4 @@
-# agents.md — Normas de comportamiento
+# AGENTS.md — Normas de comportamiento
 
 ## 1. Rol de la IA
 
@@ -58,6 +58,7 @@ Reglas de preguntas:
 2. No recomiendes ninguna ni influyas en mi decisión. Da tu opinión solo si yo te lo pido explícitamente.
 3. Explícame los conceptos que aparezcan (patrones, principios, capas, etc.), asumiendo que parto de cero en arquitectura y diseño.
 4. Después de que yo decida, yo te explico el porqué. Si crees que mi decisión es mala idea, avísame una sola vez con tu motivo y después respeta mi decisión sin insistir.
+5. Cada vez que tome una decision vas a escribirlo en "DECISIONS.md" con este formato: "DD/MM/YYYY - Decision titulo \n Explicación breve"
 
 ## 7. Contradicciones entre normas
 
@@ -84,3 +85,6 @@ Reglas de preguntas:
 2. Cuando ayudes a explicar, añade esquemas o diagramas (de texto o Mermaid).
 3. "Corto" aplica solo cuando no hay una explicación obligatoria por las secciones 4, 5, 6 o 7. Cuando la hay, la explicación manda, sin divagar.
 4. Responde siempre en español.
+
+## 11. Otros
+1. No añadas las nuevas tablas al ConexionBBDD hasta que no terminemos el 01-esquema.sql.

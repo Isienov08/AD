@@ -118,7 +118,7 @@ en CSV es `idCliente` y en la base de datos `id_cliente`.
 
 ### SQLite
 
-Definido en `sql/01-esquma.sql` y replicado en `ConexionBBDD`:
+Definido en `sql/01-esquema.sql` y replicado en `ConexionBBDD`:
 
 - `clientes(id INTEGER PRIMARY KEY AUTOINCREMENT, nombre VARCHAR(100) NOT NULL,
   telefono VARCHAR(20) NOT NULL, matricula VARCHAR(15) NOT NULL UNIQUE)`
@@ -154,15 +154,17 @@ En la carpeta raíz del repositorio están el enunciado en PDF de la Práctica 1
 
 ---
 
-## Trabajo pendiente
+## Seguimiento
 
 - 2026-11-27: Leído el enunciado hasta «El personal y la organización del trabajo»; entidades identificadas: Estación (equivalente a Gasolinera), Surtidor y configuración de facturación.
-- 2026-11-27: Decisión pendiente: representar la configuración de facturación en una tabla propia o como campos de Estación; todavía no se ha elegido una opción.
-- Terminar `bbdd.GestorBBDD`: altas, consultas y conversión de `ResultSet` a
-  `Cliente`/`Pagos`, manteniendo `List<Object>` para no romper `app.*`.
-- Crear un punto de entrada que use la base de datos en lugar de los ficheros.
-- Decidir cómo generar los IDs con `AUTOINCREMENT` (ahora los calcula
-  `ControladorMenu` con "último ID + 1").
-- Si se cambia el formato de almacenamiento, modificar el gestor concreto y el
-  punto de entrada donde se instancia.
-- Mantener este `CONTEXT.md` al día a medida que avance la práctica de BBDD.
+- 2026-11-30: Diseño del personal acordado: `empleado` representa a la persona y `empleado_funcion` cada periodo de una función, con fechas e historial. `empleado_funcion` guardará el tipo de función y los datos específicos de cajero, expendedor, responsable de tienda o jefe de estación; no habrá tablas físicas separadas para esos subtipos. Así cada asignación tendrá un único tipo, y el empleado podrá tener varias asignaciones simultáneas o ninguna. Las reglas se validarán en Java y en SQLite mediante triggers. Aún no se han añadido estas tablas a `01-esquema.sql`.
+
+
+---
+
+## Dudas
+
+- **¿Qué ocurre si se elimina el último surtidor de una estación?** El enunciado
+  impide retirar el último surtidor, pero no aclara si una estación sin
+  surtidores se elimina de la base de datos o si la estación nunca puede
+  borrarse y debe conservar siempre al menos un surtidor.

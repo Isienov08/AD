@@ -1,5 +1,8 @@
 package app;
 
+import modelo.Cliente;
+import modelo.Pagos;
+
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.time.LocalDate;

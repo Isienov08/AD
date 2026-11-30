@@ -1,5 +1,7 @@
 package app;
 
+import modelo.Cliente;
+import modelo.Pagos;
 import practicaConFicheros.GestorFichero;
 import practicaConFicheros.MigraCSVtoJson;
 

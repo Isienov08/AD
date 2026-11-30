@@ -1,7 +1,7 @@
 package practicaConFicheros;
 
-import app.Cliente;
-import app.Pagos;
+import modelo.Cliente;
+import modelo.Pagos;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
