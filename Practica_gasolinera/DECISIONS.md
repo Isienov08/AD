@@ -20,3 +20,12 @@ Empleado representa a la persona y empleado_funcion representa cada periodo en q
 
 #### 30/11/2026 - Jerarquia Java para funciones del empleado
 En Java, EmpleadoFuncion es una clase abstracta con los datos comunes de cada asignacion y Cajero, Expendedor, ResponsableTienda y JefeEstacion son sus subclases, cada una con sus datos propios. Empleado conserva los datos personales, telefono y correo electronico, su estacion actual y el supervisor opcional. En SQLite, las asignaciones se guardaran en una sola tabla con el tipo de funcion y los campos especificos.
+
+#### 30/11/2026 - No registrar al cliente ocasional como entidad
+No se creara una entidad para las personas que compran sin registrarse. La venta se conservara y podrá no estar asociada a un cliente registrado, tal como indica el enunciado.
+
+#### 30/11/2026 - Tarjeta de fidelizacion con titular opcional
+TarjetaFidelizacion representa una tarjeta con numero unico, fecha de emision y una asociacion opcional con el ID de Cliente. El numero se guarda como texto para conservar posibles ceros iniciales. La tabla tarjeta_fidelizacion admite tarjetas sin asignar y usa id_cliente UNIQUE para impedir que un cliente tenga dos tarjetas simultaneamente. La clase ofrece operaciones para asignar y desasignar el titular junto con su fecha; no se modifica Cliente porque su ID existente sirve como referencia.
+
+#### 30/11/2026 - Modalidades de producto mediante composicion
+Producto contiene una ModalidadVenta, que implementan VentaEnvasada y VentaGranel. Cada modalidad valida sus cantidades y calcula el importe con sus propias reglas; Producto delega esas operaciones en la modalidad que tiene asignada.
