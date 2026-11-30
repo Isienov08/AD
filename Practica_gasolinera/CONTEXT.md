@@ -157,7 +157,7 @@ En la carpeta raíz del repositorio están el enunciado en PDF de la Práctica 1
 ## Seguimiento
 
 - 2026-11-27: Leído el enunciado hasta «El personal y la organización del trabajo»; entidades identificadas: Estación (equivalente a Gasolinera), Surtidor y configuración de facturación.
-- 2026-11-30: Diseño del personal acordado: `empleado` representa a la persona y `empleado_funcion` cada periodo de una función, con fechas e historial. `cajero`, `expendedor`, `responsable_tienda` y `jefe_estacion` serán subtipos de `empleado_funcion`, cada asignación pertenecerá a un único subtipo, y un empleado podrá tener varias asignaciones simultáneas o ninguna. Pendiente decidir cómo garantizar en SQLite que toda asignación tenga exactamente una fila de subtipo y no varias: mediante triggers o con otro diseño de tablas. Aún no se han añadido estas tablas a `01-esquma.sql`.
+- 2026-11-30: Diseño del personal acordado: `empleado` representa a la persona y `empleado_funcion` cada periodo de una función, con fechas e historial. `empleado_funcion` guardará el tipo de función y los datos específicos de cajero, expendedor, responsable de tienda o jefe de estación; no habrá tablas físicas separadas para esos subtipos. Así cada asignación tendrá un único tipo, y el empleado podrá tener varias asignaciones simultáneas o ninguna. Las reglas se validarán en Java y en SQLite mediante triggers. Aún no se han añadido estas tablas a `01-esquema.sql`.
 
 
 ---
