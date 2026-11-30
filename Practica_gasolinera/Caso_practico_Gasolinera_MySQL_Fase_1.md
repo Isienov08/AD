@@ -209,7 +209,7 @@ El enlace del repositorio ordenado con:
 3. Los scripts SQL, en una carpeta ordenada
 4. Un `README.md` con requisitos, configuración de la conexión sin credenciales personales, orden de preparación y ejecución de la demostración Java.
 5. Un `AGENTS.md` con información para los agentes.
-6. La justificación de las decisiones sobre el modelo Java y su correspondencia con MySQL.
+6. La justificación de las decisiones sobre el modelo Java y su correspondencia con MySQL/SQLite.
 7. Una relación de reglas de negocio que distinga las ya garantizadas de las pendientes, con la propuesta de tratamiento de estas últimas y las evidencias de las comprobaciones realizadas.
 8. La descripción de tres operaciones futuras que se implementarán mediante JDBC, indicando sus datos de entrada y las reglas que deberán respetar.
 9. Un `AUDITORIA_IA.odt` con ejemplos de casos concretos en los que la IA ha hecho especialmente bien y especialmente mal.

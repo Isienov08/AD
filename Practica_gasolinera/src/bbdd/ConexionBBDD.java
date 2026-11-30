@@ -30,6 +30,29 @@ public final class ConexionBBDD {
             )
             """;
 
+    private static final String CREAR_ESTACIONES = """
+            CREATE TABLE IF NOT EXISTS estacion (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                codigo VARCHAR(20) NOT NULL UNIQUE,
+                nombre VARCHAR(100) NOT NULL,
+                direccion VARCHAR(200) NOT NULL,
+                telefono VARCHAR(20) NOT NULL,
+                fecha_apertura DATE NOT NULL
+            )
+            """;
+
+    private static final String CREAR_CONFIGURACIONES_FACTURACION = """
+            CREATE TABLE IF NOT EXISTS configuracion_facturacion (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id_estacion INTEGER NOT NULL UNIQUE,
+                codigo_configuracion VARCHAR(20) NOT NULL UNIQUE,
+                serie VARCHAR(20) NOT NULL,
+                siguiente_numero INTEGER NOT NULL CHECK (siguiente_numero > 0),
+                texto_pie VARCHAR(255) NOT NULL,
+                FOREIGN KEY (id_estacion) REFERENCES estacion(id) ON DELETE CASCADE
+            )
+            """;
+
     public static Connection getConexion() throws SQLException {
         if (!Files.isRegularFile(ARCHIVO)) {
             throw new SQLException("No existe la base SQLite: " + ARCHIVO.toAbsolutePath());
@@ -54,6 +77,8 @@ public final class ConexionBBDD {
              Statement st = conexion.createStatement()) {
             st.execute(CREAR_CLIENTES);
             st.execute(CREAR_PAGOS);
+            st.execute(CREAR_ESTACIONES);
+            st.execute(CREAR_CONFIGURACIONES_FACTURACION);
         }
     }
 

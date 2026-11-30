@@ -19,7 +19,7 @@ Estoy aprendiendo: JDBC/SQL, programación funcional, colecciones, excepciones p
 Setters con `IllegalArgumentException`; `do-while` + `switch` + `Scanner`; `while (true)` para repetir; `List<Object>` con `instanceof`; interfaces y su implementación; `Files` con `try-with-resources`; `LocalDate`, `String.format`, `Function<...>`.
 
 ## 5. Lo que aprendo (con comentario)
-JDBC, lambdas y `stream()`, colecciones, excepciones propias, `record`, `switch ->`, genéricos.
+JDBC, lambdas y `stream()`, colecciones, excepciones propias, `record`, `switch ->`, genéricos, triggers SQL.
 Lo nuevo se explica línea a línea; lo que ya manejo, por bloques.
 
 ## 6. Prohibido salvo que yo lo pida

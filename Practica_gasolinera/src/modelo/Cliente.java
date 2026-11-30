@@ -1,4 +1,4 @@
-package app;
+package modelo;
 
 public class Cliente {
     //Atributos
@@ -74,5 +74,4 @@ public class Cliente {
         return String.format(FORMATO, id, nombre, telefono, matricula);
     }
 }
-
 
